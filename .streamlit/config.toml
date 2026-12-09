@@ -1,0 +1,11 @@
+[theme]
+# Paksa tema terang agar kartu putih selalu kontras, apa pun mode browser/OS
+base = "light"
+primaryColor = "#1E293B"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

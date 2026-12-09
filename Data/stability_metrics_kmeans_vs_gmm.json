@@ -1,0 +1,2975 @@
+{
+  "generated_at": "2026-12-02T13:35:23",
+  "config": {
+    "input_rows": 56,
+    "kota_filter": "Jakarta Barat",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "k": 3,
+    "features": [
+      "log1p(facilities_per_10k)",
+      "nearest_network_dist_km",
+      "road_density"
+    ],
+    "scaler": "RobustScaler",
+    "kmeans": {
+      "n_init": 10
+    },
+    "gmm": {
+      "covariance_type": "tied",
+      "n_init": 1,
+      "reg_covar": 0.0001
+    },
+    "label_rule": "cluster mean of z(log1p facilities_per_10k) + z(road_density) - z(nearest_network_dist_km): highest→Baik, middle→Menengah, lowest→Tinjau",
+    "threshold": 0.85,
+    "note": "Cross-seed ARI measures reproducibility (a stability proxy), not accuracy against ground truth."
+  },
+  "models": {
+    "K-Means": {
+      "n_runs": 20,
+      "n_pairs": 190,
+      "ari": {
+        "mean": 0.9606731853688847,
+        "min": 0.7313136247683659,
+        "max": 1.0,
+        "std": 0.06845288670015191,
+        "median": 1.0,
+        "share_pairs_ge_threshold": 0.9
+      },
+      "internal": {
+        "silhouette_mean": 0.27974886508054614,
+        "davies_bouldin_mean": 1.1935664581087726,
+        "calinski_harabasz_mean": 33.277573034762064
+      },
+      "verdict": "PASS",
+      "n_distinct_partitions": 3,
+      "per_seed_mean_ari": {
+        "42": 0.9775531604246128,
+        "43": 0.9775531604246128,
+        "44": 0.9775531604246128,
+        "45": 0.9775531604246128,
+        "46": 0.9454723764457634,
+        "47": 0.9775531604246128,
+        "48": 0.9775531604246128,
+        "49": 0.9775531604246128,
+        "50": 0.9454723764457634,
+        "51": 0.9775531604246128,
+        "52": 0.9775531604246128,
+        "53": 0.9775531604246128,
+        "54": 0.9454723764457634,
+        "55": 0.9454723764457634,
+        "56": 0.768276795225449,
+        "57": 0.9775531604246128,
+        "58": 0.9775531604246128,
+        "59": 0.9775531604246128,
+        "60": 0.9775531604246128,
+        "61": 0.9775531604246128
+      },
+      "boundary_kelurahan": [
+        {
+          "area_id": "31.73.01.1004",
+          "kelurahan": "Kedaung Kali Angke",
+          "kecamatan": "Cengkareng",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.0,
+            "Menengah": 0.2,
+            "Tinjau": 0.8
+          },
+          "modal_label": "Tinjau"
+        },
+        {
+          "area_id": "31.73.02.1004",
+          "kelurahan": "Jelambar",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.95,
+            "Menengah": 0.05,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.02.1005",
+          "kelurahan": "Tanjung Duren Selatan",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.95,
+            "Menengah": 0.05,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.06.1005",
+          "kelurahan": "Pegadungan",
+          "kecamatan": "Kalideres",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.0,
+            "Menengah": 0.95,
+            "Tinjau": 0.05
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1007",
+          "kelurahan": "Angke",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.95,
+            "Menengah": 0.05,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        }
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 43,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 44,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 45,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 46,
+          "silhouette": 0.2792853214838322,
+          "davies_bouldin": 1.1959222840460415,
+          "calinski_harabasz": 33.172003335731524,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 26,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 47,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 48,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 49,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 50,
+          "silhouette": 0.2792853214838322,
+          "davies_bouldin": 1.1959222840460415,
+          "calinski_harabasz": 33.172003335731524,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 26,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 51,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 52,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 53,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 54,
+          "silhouette": 0.2792853214838322,
+          "davies_bouldin": 1.1959222840460413,
+          "calinski_harabasz": 33.172003335731524,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 26,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 55,
+          "silhouette": 0.2792853214838322,
+          "davies_bouldin": 1.1959222840460413,
+          "calinski_harabasz": 33.172003335731524,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 26,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 56,
+          "silhouette": 0.28547834173142894,
+          "davies_bouldin": 1.168007667535477,
+          "calinski_harabasz": 33.05055063473201,
+          "label_counts": {
+            "Baik": 16,
+            "Menengah": 27,
+            "Tinjau": 13
+          }
+        },
+        {
+          "seed": 57,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 58,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 59,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 60,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        },
+        {
+          "seed": 61,
+          "silhouette": 0.2794905115962778,
+          "davies_bouldin": 1.1946421572303876,
+          "calinski_harabasz": 33.32085978117222,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 25,
+            "Tinjau": 12
+          }
+        }
+      ],
+      "pairwise_ari": [
+        {
+          "seed_i": 42,
+          "seed_j": 43,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 44,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 45,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 46,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 47,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 44,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 45,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 46,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 47,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 45,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 46,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 47,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 46,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 47,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 47,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 48,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 49,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 50,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 51,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 52,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 53,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 54,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 56,
+          "ari": 0.731314
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 57,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 58,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 59,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 60,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 61,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 49,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 50,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 51,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 52,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 53,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 54,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 56,
+          "ari": 0.731314
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 57,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 58,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 59,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 60,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 61,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 52,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 54,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 55,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 56,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 56,
+          "ari": 0.731314
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 57,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 58,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 59,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 60,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 61,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 56,
+          "ari": 0.731314
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 57,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 58,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 59,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 60,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 61,
+          "ari": 0.948844
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 57,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 58,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 59,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 60,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 61,
+          "ari": 0.778134
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 59,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 59,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 60,
+          "seed_j": 61,
+          "ari": 1.0
+        }
+      ]
+    },
+    "GMM (tied)": {
+      "n_runs": 20,
+      "n_pairs": 190,
+      "ari": {
+        "mean": 0.48990259413041337,
+        "min": 0.16731182795698923,
+        "max": 1.0,
+        "std": 0.3048778065120008,
+        "median": 0.4304743952246309,
+        "share_pairs_ge_threshold": 0.24736842105263157
+      },
+      "internal": {
+        "silhouette_mean": 0.2712075821633521,
+        "davies_bouldin_mean": 1.152023357439469,
+        "calinski_harabasz_mean": 27.37163254754744
+      },
+      "verdict": "NEEDS TUNING",
+      "n_distinct_partitions": 7,
+      "per_seed_mean_ari": {
+        "42": 0.5897975560444577,
+        "43": 0.34596927902119473,
+        "44": 0.6071790526050126,
+        "45": 0.5897975560444577,
+        "46": 0.6071790526050126,
+        "47": 0.5020795499741292,
+        "48": 0.6071790526050126,
+        "49": 0.35909717533655816,
+        "50": 0.5020795499741292,
+        "51": 0.5897975560444577,
+        "52": 0.315801426060506,
+        "53": 0.6071790526050126,
+        "54": 0.5090227056252753,
+        "55": 0.6071790526050126,
+        "56": 0.5020795499741293,
+        "57": 0.34596927902119473,
+        "58": 0.5897975560444577,
+        "59": 0.35909717533655816,
+        "60": 0.315801426060506,
+        "61": 0.34596927902119473
+      },
+      "boundary_kelurahan": [
+        {
+          "area_id": "31.73.02.1006",
+          "kelurahan": "Jelambar Baru",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.45,
+            "Tinjau": 0.2
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.03.1008",
+          "kelurahan": "Pinangsia",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.5,
+            "Menengah": 0.5,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.01.1006",
+          "kelurahan": "Cengkareng Timur",
+          "kecamatan": "Cengkareng",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.45,
+            "Menengah": 0.55,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1003",
+          "kelurahan": "Duri Utara",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.45,
+            "Menengah": 0.55,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1006",
+          "kelurahan": "Jembatan Besi",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.45,
+            "Menengah": 0.55,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1008",
+          "kelurahan": "Jembatan Lima",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.45,
+            "Menengah": 0.55,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1005",
+          "kelurahan": "Krendang",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.45,
+            "Menengah": 0.55,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.03.1007",
+          "kelurahan": "Glodok",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.6,
+            "Menengah": 0.4,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.04.1002",
+          "kelurahan": "Kali Anyar",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.6,
+            "Menengah": 0.4,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.02.1004",
+          "kelurahan": "Jelambar",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.02.1005",
+          "kelurahan": "Tanjung Duren Selatan",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.02.1003",
+          "kelurahan": "Tomang",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.02.1007",
+          "kelurahan": "Wijaya Kusuma",
+          "kecamatan": "Grogol Petamburan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.05.1005",
+          "kelurahan": "Duri Kepa",
+          "kecamatan": "Kebon Jeruk",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.08.1002",
+          "kelurahan": "Meruya Utara",
+          "kecamatan": "Kembangan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.07.1004",
+          "kelurahan": "Jatipulo",
+          "kecamatan": "Pal Merah",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.07.1005",
+          "kelurahan": "Kemanggisan",
+          "kecamatan": "Pal Merah",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.07.1002",
+          "kelurahan": "Slipi",
+          "kecamatan": "Pal Merah",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.65,
+            "Menengah": 0.35,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.03.1005",
+          "kelurahan": "Mangga Besar",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.65,
+            "Menengah": 0.35,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.03.1003",
+          "kelurahan": "Maphar",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.03.1001",
+          "kelurahan": "Taman Sari",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.65,
+            "Menengah": 0.35,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.04.1010",
+          "kelurahan": "Roa Malaka",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.35,
+            "Menengah": 0.65,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.06.1002",
+          "kelurahan": "Semanan",
+          "kecamatan": "Kalideres",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.0,
+            "Menengah": 0.7,
+            "Tinjau": 0.3
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.05.1001",
+          "kelurahan": "Kebon Jeruk",
+          "kecamatan": "Kebon Jeruk",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.1,
+            "Menengah": 0.75,
+            "Tinjau": 0.15
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.05.1004",
+          "kelurahan": "Kelapa Dua",
+          "kecamatan": "Kebon Jeruk",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.25,
+            "Menengah": 0.75,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.07.1006",
+          "kelurahan": "Kota Bambu Selatan",
+          "kecamatan": "Pal Merah",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.25,
+            "Menengah": 0.75,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1007",
+          "kelurahan": "Angke",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.25,
+            "Menengah": 0.75,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.01.1001",
+          "kelurahan": "Cengkareng Barat",
+          "kecamatan": "Cengkareng",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.15,
+            "Menengah": 0.85,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1009",
+          "kelurahan": "Pekojan",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.15,
+            "Menengah": 0.85,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.04.1001",
+          "kelurahan": "Tambora",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.15,
+            "Menengah": 0.85,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.01.1004",
+          "kelurahan": "Kedaung Kali Angke",
+          "kecamatan": "Cengkareng",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.0,
+            "Menengah": 0.9,
+            "Tinjau": 0.1
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.06.1003",
+          "kelurahan": "Tegal Alur",
+          "kecamatan": "Kalideres",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.0,
+            "Menengah": 0.9,
+            "Tinjau": 0.1
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.05.1007",
+          "kelurahan": "Kedoya Selatan",
+          "kecamatan": "Kebon Jeruk",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.1,
+            "Menengah": 0.9,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.08.1006",
+          "kelurahan": "Kembangan Selatan",
+          "kecamatan": "Kembangan",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.1,
+            "Menengah": 0.9,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Menengah"
+        },
+        {
+          "area_id": "31.73.03.1006",
+          "kelurahan": "Keagungan",
+          "kecamatan": "Taman Sari",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.9,
+            "Menengah": 0.1,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        },
+        {
+          "area_id": "31.73.04.1004",
+          "kelurahan": "Tanah Sereal",
+          "kecamatan": "Tambora",
+          "kota": "Jakarta Barat",
+          "share": {
+            "Baik": 0.9,
+            "Menengah": 0.1,
+            "Tinjau": 0.0
+          },
+          "modal_label": "Baik"
+        }
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "silhouette": 0.26808554977243854,
+          "davies_bouldin": 1.1438917340350978,
+          "calinski_harabasz": 27.795735081301153,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 32,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 43,
+          "silhouette": 0.265311901541383,
+          "davies_bouldin": 1.2899781504141823,
+          "calinski_harabasz": 25.39309311621297,
+          "label_counts": {
+            "Baik": 23,
+            "Menengah": 24,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 44,
+          "silhouette": 0.27883924914581204,
+          "davies_bouldin": 1.0987575855302254,
+          "calinski_harabasz": 29.773400964692836,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 33,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 45,
+          "silhouette": 0.26808554977243854,
+          "davies_bouldin": 1.1438917340350978,
+          "calinski_harabasz": 27.795735081301157,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 32,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 46,
+          "silhouette": 0.27883924914581204,
+          "davies_bouldin": 1.0987575855302252,
+          "calinski_harabasz": 29.773400964692836,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 33,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 47,
+          "silhouette": 0.2935293876383671,
+          "davies_bouldin": 0.9083376574672086,
+          "calinski_harabasz": 28.74786045869629,
+          "label_counts": {
+            "Baik": 7,
+            "Menengah": 40,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 48,
+          "silhouette": 0.27883924914581204,
+          "davies_bouldin": 1.0987575855302252,
+          "calinski_harabasz": 29.773400964692836,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 33,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 49,
+          "silhouette": 0.25602509107245186,
+          "davies_bouldin": 1.3328804509907155,
+          "calinski_harabasz": 23.334573292318893,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 29,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 50,
+          "silhouette": 0.2935293876383671,
+          "davies_bouldin": 0.9083376574672086,
+          "calinski_harabasz": 28.74786045869629,
+          "label_counts": {
+            "Baik": 7,
+            "Menengah": 40,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 51,
+          "silhouette": 0.26808554977243854,
+          "davies_bouldin": 1.1438917340350978,
+          "calinski_harabasz": 27.795735081301157,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 32,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 52,
+          "silhouette": 0.239882806531208,
+          "davies_bouldin": 1.381906883798182,
+          "calinski_harabasz": 24.511897740041483,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 30,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 53,
+          "silhouette": 0.27883924914581204,
+          "davies_bouldin": 1.0987575855302254,
+          "calinski_harabasz": 29.773400964692836,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 33,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 54,
+          "silhouette": 0.28927353570165726,
+          "davies_bouldin": 0.946590191775898,
+          "calinski_harabasz": 29.266903012831467,
+          "label_counts": {
+            "Baik": 8,
+            "Menengah": 39,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 55,
+          "silhouette": 0.27883924914581204,
+          "davies_bouldin": 1.0987575855302252,
+          "calinski_harabasz": 29.773400964692836,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 33,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 56,
+          "silhouette": 0.2935293876383671,
+          "davies_bouldin": 0.9083376574672086,
+          "calinski_harabasz": 28.74786045869629,
+          "label_counts": {
+            "Baik": 7,
+            "Menengah": 40,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 57,
+          "silhouette": 0.265311901541383,
+          "davies_bouldin": 1.2899781504141823,
+          "calinski_harabasz": 25.39309311621297,
+          "label_counts": {
+            "Baik": 23,
+            "Menengah": 24,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 58,
+          "silhouette": 0.26808554977243854,
+          "davies_bouldin": 1.1438917340350978,
+          "calinski_harabasz": 27.795735081301157,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 32,
+            "Tinjau": 9
+          }
+        },
+        {
+          "seed": 59,
+          "silhouette": 0.25602509107245186,
+          "davies_bouldin": 1.3328804509907155,
+          "calinski_harabasz": 23.334573292318893,
+          "label_counts": {
+            "Baik": 19,
+            "Menengah": 29,
+            "Tinjau": 8
+          }
+        },
+        {
+          "seed": 60,
+          "silhouette": 0.239882806531208,
+          "davies_bouldin": 1.381906883798182,
+          "calinski_harabasz": 24.511897740041483,
+          "label_counts": {
+            "Baik": 15,
+            "Menengah": 30,
+            "Tinjau": 11
+          }
+        },
+        {
+          "seed": 61,
+          "silhouette": 0.265311901541383,
+          "davies_bouldin": 1.2899781504141825,
+          "calinski_harabasz": 25.393093116212967,
+          "label_counts": {
+            "Baik": 23,
+            "Menengah": 24,
+            "Tinjau": 9
+          }
+        }
+      ],
+      "pairwise_ari": [
+        {
+          "seed_i": 42,
+          "seed_j": 43,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 44,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 45,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 46,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 47,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 48,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 49,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 50,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 52,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 53,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 54,
+          "ari": 0.538687
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 55,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 56,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 57,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 59,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 60,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 42,
+          "seed_j": 61,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 44,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 45,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 46,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 47,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 48,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 49,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 50,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 51,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 52,
+          "ari": 0.430474
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 53,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 54,
+          "ari": 0.222397
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 55,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 56,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 57,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 58,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 59,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 60,
+          "ari": 0.430474
+        },
+        {
+          "seed_i": 43,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 45,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 46,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 47,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 49,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 50,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 51,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 52,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 54,
+          "ari": 0.587073
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 56,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 57,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 58,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 59,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 60,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 44,
+          "seed_j": 61,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 46,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 47,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 48,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 49,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 50,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 52,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 53,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 54,
+          "ari": 0.538687
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 55,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 56,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 57,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 59,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 60,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 45,
+          "seed_j": 61,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 47,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 48,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 49,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 50,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 51,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 52,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 54,
+          "ari": 0.587073
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 56,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 57,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 58,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 59,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 60,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 46,
+          "seed_j": 61,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 48,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 49,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 50,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 51,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 52,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 53,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 54,
+          "ari": 0.940023
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 55,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 56,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 57,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 58,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 59,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 60,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 47,
+          "seed_j": 61,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 49,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 50,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 51,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 52,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 53,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 54,
+          "ari": 0.587073
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 56,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 57,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 58,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 59,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 60,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 48,
+          "seed_j": 61,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 50,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 51,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 52,
+          "ari": 0.456655
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 53,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 54,
+          "ari": 0.24373
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 55,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 56,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 57,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 58,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 59,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 60,
+          "ari": 0.456655
+        },
+        {
+          "seed_i": 49,
+          "seed_j": 61,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 51,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 52,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 53,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 54,
+          "ari": 0.940023
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 55,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 56,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 57,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 58,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 59,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 60,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 50,
+          "seed_j": 61,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 52,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 53,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 54,
+          "ari": 0.538687
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 55,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 56,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 57,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 58,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 59,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 60,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 51,
+          "seed_j": 61,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 53,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 54,
+          "ari": 0.303301
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 55,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 56,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 57,
+          "ari": 0.430474
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 58,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 59,
+          "ari": 0.456655
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 60,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 52,
+          "seed_j": 61,
+          "ari": 0.430474
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 54,
+          "ari": 0.587073
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 55,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 56,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 57,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 58,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 59,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 60,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 53,
+          "seed_j": 61,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 55,
+          "ari": 0.587073
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 56,
+          "ari": 0.940023
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 57,
+          "ari": 0.222397
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 58,
+          "ari": 0.538687
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 59,
+          "ari": 0.24373
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 60,
+          "ari": 0.303301
+        },
+        {
+          "seed_i": 54,
+          "seed_j": 61,
+          "ari": 0.222397
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 56,
+          "ari": 0.548419
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 57,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 58,
+          "ari": 0.94675
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 59,
+          "ari": 0.276763
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 60,
+          "ari": 0.168039
+        },
+        {
+          "seed_i": 55,
+          "seed_j": 61,
+          "ari": 0.209156
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 57,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 58,
+          "ari": 0.501006
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 59,
+          "ari": 0.252891
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 60,
+          "ari": 0.327583
+        },
+        {
+          "seed_i": 56,
+          "seed_j": 61,
+          "ari": 0.230806
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 58,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 59,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 60,
+          "ari": 0.430474
+        },
+        {
+          "seed_i": 57,
+          "seed_j": 61,
+          "ari": 1.0
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 59,
+          "ari": 0.260958
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 60,
+          "ari": 0.167312
+        },
+        {
+          "seed_i": 58,
+          "seed_j": 61,
+          "ari": 0.191387
+        },
+        {
+          "seed_i": 59,
+          "seed_j": 60,
+          "ari": 0.456655
+        },
+        {
+          "seed_i": 59,
+          "seed_j": 61,
+          "ari": 0.493163
+        },
+        {
+          "seed_i": 60,
+          "seed_j": 61,
+          "ari": 0.430474
+        }
+      ]
+    }
+  }
+}

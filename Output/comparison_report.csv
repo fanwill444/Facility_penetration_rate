@@ -1,0 +1,3 @@
+﻿regime,n_kelurahan,population,effective_pop_density_mean,sdi_mean,road_density_mean,travel_time_min_mean,e2sfca_score_pw,e2sfca_score_sparse_pw,coverage_rate_pw,noise_pop_share_mean,label_Baik,label_Menengah,label_Tinjau,engine,simulated_units
+HIGH_DENSITY,259,11016534.27,17360.812857142853,0.01115711410612274,15.995160267845641,1.9852925550628437,1.0023627265296375,1.000357843427232,0.9121028596919531,,130,88,41,K-Means (k=3),0
+SPARSE_DISPERSED,2,134322.54,6031.395,0.13952575036644133,4.033006021350899,3.4785152258374445,0.8060384601121549,0.9707198637831908,0.9980664612679517,0.0,0,2,0,HDBSCAN + LISA,0

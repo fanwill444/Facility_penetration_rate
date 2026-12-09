@@ -1,0 +1,717 @@
+{
+  "meta": {
+    "pipeline": "dual-regime adaptive (E2SFCA + router)",
+    "n_areas": 261,
+    "k": 3,
+    "random_state": 42,
+    "generated": "2026-12-04 19:49:22",
+    "features": [
+      "e2sfca_score",
+      "nearest_network_dist_km",
+      "blind_share_pct"
+    ],
+    "sparse_features": [
+      "e2sfca_score_sparse",
+      "travel_time_min"
+    ],
+    "label_rule": "HIGH_DENSITY: cluster mean of access_score = +z(log1p e2sfca_score) − z(log1p nearest_network_dist_km) − z(log1p blind_share_pct); highest→Baik. SPARSE_DISPERSED: LISA quadrant HH→Baik, HL/LH→Menengah, LL→Tinjau",
+    "elapsed_s": 31.7
+  },
+  "regime": {
+    "thresholds": {
+      "effective_pop_density": 3000.0,
+      "road_density_min": 5.0,
+      "reachable_share_min": 0.95,
+      "sdi": 0.65
+    },
+    "sdi_definition": "SDI = 1-(1-void)(1-iso); void = 1 - inhabited/all pixels in polygon; iso = pop-weighted mean distance to 8 nearest inhabited pixels, normalised to [contiguous-raster baseline, 0.6 km]; inhabited = pop ≥ 1.0/pixel; neighbours searched across kelurahan borders",
+    "rule": "HIGH_DENSITY if effective_pop_density > 3000 and road_density ≥ 5 km/km² and ≥95% of population network-reachable and SDI ≤ 0.65; otherwise SPARSE_DISPERSED",
+    "counts": {
+      "HIGH_DENSITY": 221,
+      "SPARSE_DISPERSED": 40
+    },
+    "scopes": {
+      "DKI Jakarta": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 14956.061294608715,
+        "sdi": 0.013651669200411552,
+        "road_density": 14.185372267529937,
+        "reachable_share": 1.0,
+        "n_kelurahan": 261,
+        "n_high_density": 221,
+        "n_sparse": 40,
+        "population": 8769037.85825498
+      },
+      "Jakarta Barat": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 17029.066045967542,
+        "sdi": 0.009533829427406366,
+        "road_density": 15.24196570658965,
+        "reachable_share": 1.0,
+        "n_kelurahan": 56,
+        "n_high_density": 48,
+        "n_sparse": 8,
+        "population": 1843055.8181550673
+      },
+      "Jakarta Pusat": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 19861.219187799255,
+        "sdi": 0.0010793474167149774,
+        "road_density": 15.957557640682156,
+        "reachable_share": 1.0,
+        "n_kelurahan": 44,
+        "n_high_density": 44,
+        "n_sparse": 0,
+        "population": 1119974.15
+      },
+      "Jakarta Selatan": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 13720.187558346486,
+        "sdi": 0.004609199295630379,
+        "road_density": 14.588037554522641,
+        "reachable_share": 1.0,
+        "n_kelurahan": 65,
+        "n_high_density": 60,
+        "n_sparse": 5,
+        "population": 2065437.0350334803
+      },
+      "Jakarta Timur": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 14482.933751396318,
+        "sdi": 0.015654135674912046,
+        "road_density": 14.586581430690698,
+        "reachable_share": 1.0,
+        "n_kelurahan": 65,
+        "n_high_density": 47,
+        "n_sparse": 18,
+        "population": 2253254.833042239
+      },
+      "Jakarta Utara": {
+        "regime": "HIGH_DENSITY",
+        "reason": "density>3000 & road ok & SDI≤0.65",
+        "effective_pop_density": 12868.281900192036,
+        "sdi": 0.03774518288027967,
+        "road_density": 11.813801875863147,
+        "reachable_share": 1.0,
+        "n_kelurahan": 31,
+        "n_high_density": 22,
+        "n_sparse": 9,
+        "population": 1487316.0220241954
+      }
+    }
+  },
+  "road_network": {
+    "source": "graphml_cache",
+    "graphml": "C:\\claude_Project\\Output\\road_network.graphml",
+    "n_nodes": 122511,
+    "n_edges": 152791,
+    "speed_kmh": {
+      "primary": 40.0,
+      "secondary": 30.0,
+      "local": 20.0
+    },
+    "edge_speed_share": {
+      "40": 0.06080201058962897,
+      "30": 0.14528342637982603,
+      "20": 0.793914563030545
+    },
+    "elapsed_s": 15.3,
+    "road_density_median": 15.945617281408893,
+    "travel_time_median_min": 1.8615089993110967
+  },
+  "e2sfca": {
+    "d0_urban_km": {
+      "school": 1.0,
+      "clinic": 2.0,
+      "hospital": 5.0
+    },
+    "d0_sparse_km": {
+      "school": 3.0,
+      "clinic": 6.0,
+      "hospital": 15.0
+    },
+    "capacity": {
+      "hospital": 10.0,
+      "clinic": 3.0,
+      "school": 1.0
+    },
+    "capacity_modifier": "S_j = capacity[category] × (1 + ln(merged_count))",
+    "weights": {
+      "hospital": 0.3333333333333333,
+      "clinic": 0.3333333333333333,
+      "school": 0.3333333333333333
+    },
+    "normalisation": "A_i / population-weighted DKI mean of A (per category, per radius set); score 1.0 = DKI average",
+    "ref_mean_A_per10k_hospital": 3.34957017435798,
+    "ref_mean_A_per10k_clinic": 4.502670862240434,
+    "ref_mean_A_per10k_school": 3.2362187079257954,
+    "ref_mean_A_per10k_hospital_sparse": 3.3495701743579818,
+    "ref_mean_A_per10k_clinic_sparse": 4.502670862240434,
+    "ref_mean_A_per10k_school_sparse": 3.2362187079257954,
+    "n_kelurahan_zero_local_facilities": 0,
+    "n_zero_local_but_positive_e2sfca": 0,
+    "score_mean_pw": 1.0000003696891406,
+    "score_sparse_mean_pw": 1.0000050114224135,
+    "corr_with_local_count_per10k": 0.8196715246150782
+  },
+  "models": {
+    "kmeans": {
+      "name": "K-Means",
+      "silhouette": 0.408671824881378,
+      "davies_bouldin": 1.0487248034886623,
+      "calinski_harabasz": 206.68670283869233,
+      "stability": {
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "seed_refit_ari_mean": 0.9781754935129408,
+        "seed_refit_ari_min": 0.9607158883232935,
+        "subsample_ari_mean": 0.8977071318309513,
+        "subsample_ari_std": 0.141166555686519,
+        "subsample_fraction": 0.9
+      },
+      "cluster_mean_access_score": {
+        "Baik": 1.7956,
+        "Tinjau": -5.2074,
+        "Menengah": -1.3411
+      },
+      "label_counts": {
+        "Baik": 129,
+        "Menengah": 64,
+        "Tinjau": 28
+      },
+      "cluster_profiles": {
+        "Baik": {
+          "n": 129.0,
+          "e2sfca_score": 1.2593,
+          "nearest_network_dist_km": 0.6407,
+          "blind_share_pct": 0.0993,
+          "travel_time_min": 1.559,
+          "population": 3492024.47
+        },
+        "Menengah": {
+          "n": 64.0,
+          "e2sfca_score": 0.9744,
+          "nearest_network_dist_km": 0.8312,
+          "blind_share_pct": 6.7354,
+          "travel_time_min": 2.0116,
+          "population": 2964562.46
+        },
+        "Tinjau": {
+          "n": 28.0,
+          "e2sfca_score": 0.6476,
+          "nearest_network_dist_km": 1.2107,
+          "blind_share_pct": 22.6446,
+          "travel_time_min": 2.795,
+          "population": 2157840.13
+        }
+      },
+      "e2sfca_mean": 1.0992911011944042,
+      "e2sfca_mean_pw": 0.9688240936846153,
+      "label_counts_by_kota": {
+        "Jakarta Barat": {
+          "Baik": 23,
+          "Menengah": 16,
+          "Tinjau": 9
+        },
+        "Jakarta Pusat": {
+          "Baik": 37,
+          "Menengah": 6,
+          "Tinjau": 1
+        },
+        "Jakarta Selatan": {
+          "Baik": 36,
+          "Menengah": 20,
+          "Tinjau": 4
+        },
+        "Jakarta Timur": {
+          "Baik": 26,
+          "Menengah": 14,
+          "Tinjau": 7
+        },
+        "Jakarta Utara": {
+          "Baik": 7,
+          "Menengah": 8,
+          "Tinjau": 7
+        }
+      }
+    }
+  },
+  "high_density_engine": {
+    "n_units": 221,
+    "features": [
+      "e2sfca_score",
+      "nearest_network_dist_km",
+      "blind_share_pct"
+    ],
+    "directions": {
+      "e2sfca_score": 1,
+      "nearest_network_dist_km": -1,
+      "blind_share_pct": -1
+    },
+    "transform": "log1p (all three)",
+    "scaler": "StandardScaler",
+    "k": 3,
+    "model": "KMeans(n_clusters=3, n_init=10, random_state=42)",
+    "transforms": {
+      "e2sfca_score": {
+        "skew_before": -0.4995525926899437,
+        "skew_after": -0.8327389331507206
+      },
+      "nearest_network_dist_km": {
+        "skew_before": 1.2217329612146923,
+        "skew_after": 0.8403959187061739
+      },
+      "blind_share_pct": {
+        "skew_before": 3.4134872012003346,
+        "skew_after": 1.0950674463126067
+      }
+    }
+  },
+  "sparse_engine": {
+    "n_units": 40,
+    "hdbscan": {
+      "method": "sklearn.cluster.HDBSCAN",
+      "min_cluster_size": 15,
+      "min_samples": 5,
+      "n_points": 5942,
+      "n_settlements": 110,
+      "n_noise_points": 604,
+      "noise_pop": 2463.569722265098,
+      "noise_share": 0.015937119213305977,
+      "inhabited_min_pop": 1.0,
+      "by_kota": {
+        "Jakarta Barat": {
+          "n_settlements": 30,
+          "noise_pop": 427.5892583917539,
+          "noise_share": 0.028036392246128104
+        },
+        "Jakarta Selatan": {
+          "n_settlements": 14,
+          "noise_pop": 374.46870088105726,
+          "noise_share": 0.04801080804952016
+        },
+        "Jakarta Timur": {
+          "n_settlements": 38,
+          "noise_pop": 1127.690648010333,
+          "noise_share": 0.010327320972812973
+        },
+        "Jakarta Utara": {
+          "n_settlements": 30,
+          "noise_pop": 533.8211149819538,
+          "noise_share": 0.023900833784330677
+        }
+      },
+      "elapsed_s": 0.2
+    },
+    "lisa": {
+      "variable": "z(log1p e2sfca_score_sparse) − z(travel_time_min)",
+      "weights": "KNN k=6 (row-standardised) on pop-weighted centres",
+      "permutations": 999,
+      "alpha": 0.05,
+      "n_units": 40,
+      "global_I": 0.34784143087003155,
+      "global_p": 0.002,
+      "global_E_I": -0.02564102564102564,
+      "quadrant_counts": {
+        "HH": 17,
+        "LH": 10,
+        "LL": 10,
+        "HL": 3
+      },
+      "significant_counts": {
+        "HH": 7,
+        "LL": 4
+      },
+      "ll_significant": 4,
+      "hh_significant": 7,
+      "mapping": {
+        "HH": "Baik",
+        "HL": "Menengah",
+        "LH": "Menengah",
+        "LL": "Tinjau"
+      }
+    },
+    "label_counts": {
+      "Baik": 17,
+      "Menengah": 13,
+      "Tinjau": 10
+    },
+    "e2sfca_sparse_mean_pw": 1.5010267836213576,
+    "travel_time_mean": 3.4865295438387336,
+    "noise_pop_share_mean": 0.039159448220913794
+  },
+  "lisa_all": {
+    "variable": "z(log1p e2sfca_score)",
+    "n_units": 261,
+    "k": 6,
+    "global_I": 0.6960479839581493,
+    "global_p": 0.001,
+    "significant_counts": {
+      "LL": 34,
+      "HH": 26,
+      "LH": 4
+    }
+  },
+  "isolation_forest": {
+    "features": [
+      "log1p(blind_density_per_km2)",
+      "nearest_network_dist_km"
+    ],
+    "n_estimators": 300,
+    "contamination": 0.1,
+    "n_anomalies": 26,
+    "selection_rule": "gap side (z_blind_density + z_distance > 0) and blind_pop > 0; anomalies first, then by anomaly score",
+    "n_anomalies_gap_side": 22,
+    "top": [
+      {
+        "rank": 1,
+        "area_id": "31.75.06.1006",
+        "kelurahan": "Ujung Menteng",
+        "kecamatan": "Cakung",
+        "kota": "Jakarta Timur",
+        "anomaly_score": 0.7584,
+        "is_anomaly": true,
+        "blind_pop": 465.8,
+        "blind_density_per_km2": 106.4,
+        "coverage_rate": 0.6532,
+        "nearest_network_dist_km": 2.831,
+        "regime": "SPARSE_DISPERSED",
+        "kmeans_label": "Tinjau"
+      },
+      {
+        "rank": 2,
+        "area_id": "31.72.04.1006",
+        "kelurahan": "Rorotan",
+        "kecamatan": "Cilincing",
+        "kota": "Jakarta Utara",
+        "anomaly_score": 0.6946,
+        "is_anomaly": true,
+        "blind_pop": 235.5,
+        "blind_density_per_km2": 24.0,
+        "coverage_rate": 0.9197,
+        "nearest_network_dist_km": 2.592,
+        "regime": "SPARSE_DISPERSED",
+        "kmeans_label": "Tinjau"
+      },
+      {
+        "rank": 3,
+        "area_id": "31.75.06.1004",
+        "kelurahan": "Cakung Timur",
+        "kecamatan": "Cakung",
+        "kota": "Jakarta Timur",
+        "anomaly_score": 0.6751,
+        "is_anomaly": true,
+        "blind_pop": 261.5,
+        "blind_density_per_km2": 28.8,
+        "coverage_rate": 0.9062,
+        "nearest_network_dist_km": 2.333,
+        "regime": "SPARSE_DISPERSED",
+        "kmeans_label": "Tinjau"
+      },
+      {
+        "rank": 4,
+        "area_id": "31.75.10.1002",
+        "kelurahan": "Cilangkap",
+        "kecamatan": "Cipayung",
+        "kota": "Jakarta Timur",
+        "anomaly_score": 0.6662,
+        "is_anomaly": true,
+        "blind_pop": 14.1,
+        "blind_density_per_km2": 2.5,
+        "coverage_rate": 0.9928,
+        "nearest_network_dist_km": 1.586,
+        "regime": "SPARSE_DISPERSED",
+        "kmeans_label": "Menengah"
+      },
+      {
+        "rank": 5,
+        "area_id": "31.73.08.1005",
+        "kelurahan": "Joglo",
+        "kecamatan": "Kembangan",
+        "kota": "Jakarta Barat",
+        "anomaly_score": 0.6525,
+        "is_anomaly": true,
+        "blind_pop": 44760.5,
+        "blind_density_per_km2": 10220.7,
+        "coverage_rate": 0.4821,
+        "nearest_network_dist_km": 1.41,
+        "regime": "HIGH_DENSITY",
+        "kmeans_label": "Tinjau"
+      }
+    ]
+  },
+  "coverage": {
+    "file": "pop_grid_dki_jakarta.parquet",
+    "n_points": 58608,
+    "total_pop": 8768709.562602123,
+    "rule": "all",
+    "radii_km": {
+      "school": 0.5,
+      "clinic": 1.0,
+      "hospital": 2.5
+    },
+    "sparse_radius_factor": 3.0,
+    "dist_columns": {
+      "school": "dist_sekolah_km",
+      "clinic": "dist_klinik_km",
+      "hospital": "dist_rs_km"
+    },
+    "coverage_total": 0.9276878157542635,
+    "blind_pop_total": 634084.5414882359,
+    "coverage_by_type": {
+      "hospital": 0.9933093082689023,
+      "clinic": 0.9817181745757011,
+      "school": 0.9459171787643815
+    },
+    "kelurahan_below_90pct": 39,
+    "projection": {
+      "lon0": 106.8383698557141,
+      "lat0": -6.209234216284166,
+      "kx": 110.6669462379819,
+      "ky": 110.574
+    },
+    "pixel_size_deg": 0.00083333333,
+    "by_kota": {
+      "Jakarta Barat": {
+        "kelurahan": 56.0,
+        "grid_pop": 1843055.8056579109,
+        "covered_pop": 1712870.3902974601,
+        "blind_pop": 130185.41536045074,
+        "area_km2": 125.3931,
+        "coverage": 0.9293643659834929
+      },
+      "Jakarta Pusat": {
+        "kelurahan": 44.0,
+        "grid_pop": 1119938.7005148842,
+        "covered_pop": 1091960.6232344052,
+        "blind_pop": 27978.077280479018,
+        "area_km2": 47.9424,
+        "coverage": 0.9750182065611124
+      },
+      "Jakarta Selatan": {
+        "kelurahan": 65.0,
+        "grid_pop": 2065144.1597302263,
+        "covered_pop": 1961226.9893136327,
+        "blind_pop": 103917.17041659355,
+        "area_km2": 144.7741,
+        "coverage": 0.9496804279125151
+      },
+      "Jakarta Timur": {
+        "kelurahan": 65.0,
+        "grid_pop": 2253254.8559653247,
+        "covered_pop": 2117597.417548425,
+        "blind_pop": 135657.43841689997,
+        "area_km2": 185.1245,
+        "coverage": 0.939794898008205
+      },
+      "Jakarta Utara": {
+        "kelurahan": 31.0,
+        "grid_pop": 1487316.0407337775,
+        "covered_pop": 1250969.6007199646,
+        "blind_pop": 236346.44001381268,
+        "area_km2": 147.5906,
+        "coverage": 0.8410919847961771
+      }
+    }
+  },
+  "siting_benchmark": {
+    "n_new": 3,
+    "missing_pop_by_type": {
+      "hospital": 58668.73256289959,
+      "clinic": 160308.01741987182,
+      "school": 474236.55174126814
+    },
+    "results": {
+      "HIGH_DENSITY:MCLP": {
+        "engine": "HIGH_DENSITY",
+        "algorithm": "MCLP",
+        "new_type": "school",
+        "n_sites": 3,
+        "fixed_new_covered_pop": 35969.627544403076,
+        "mobile_service_pop": 0.0,
+        "elapsed_s": 0.25,
+        "solver_info": {
+          "engine": "HIGH_DENSITY",
+          "algo": "MCLP",
+          "n_demand_cells": 5400,
+          "objective_cells": "rescuable (gain_mask)",
+          "solver": "scipy.optimize.milp (HiGHS)",
+          "n_candidates": 199,
+          "n_demand": 4677,
+          "n_signature_groups": 346,
+          "status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 35969.627544403076,
+          "optimal": true
+        }
+      },
+      "HIGH_DENSITY:Weighted K-Means": {
+        "engine": "HIGH_DENSITY",
+        "algorithm": "Weighted K-Means",
+        "new_type": "school",
+        "n_sites": 3,
+        "fixed_new_covered_pop": 953.3115921020508,
+        "mobile_service_pop": 0.0,
+        "elapsed_s": 0.06,
+        "solver_info": {
+          "engine": "HIGH_DENSITY",
+          "algo": "Weighted K-Means",
+          "n_demand_cells": 5400,
+          "objective_cells": "all uncovered blind-spot cells (sample_weight = pop_val)",
+          "solver": "sklearn KMeans(sample_weight=pop_val)"
+        }
+      },
+      "SPARSE_DISPERSED:HDBSCAN + MCLP": {
+        "engine": "SPARSE_DISPERSED",
+        "algorithm": "HDBSCAN + MCLP",
+        "new_type": "clinic",
+        "n_sites": 3,
+        "fixed_new_covered_pop": 940.3516537415334,
+        "mobile_service_pop": 6.525688959886999,
+        "elapsed_s": 0.03,
+        "solver_info": {
+          "engine": "SPARSE_DISPERSED",
+          "algo": "MCLP",
+          "n_demand_cells": 101,
+          "hdbscan_method": "sklearn.cluster.HDBSCAN",
+          "n_settlements": 2,
+          "noise_cells": 17,
+          "noise_pop": 100.53740393527079,
+          "objective_cells": "rescuable (gain_mask)",
+          "candidate_rule": "highest-pop real grid cell with road (≤0.3 km to node) per 0.3 km bin",
+          "solver": "scipy.optimize.milp (HiGHS)",
+          "n_candidates": 31,
+          "n_demand": 84,
+          "n_signature_groups": 12,
+          "status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 846.3399387661494,
+          "optimal": true
+        }
+      },
+      "SPARSE_DISPERSED:HDBSCAN + K-Medoids": {
+        "engine": "SPARSE_DISPERSED",
+        "algorithm": "HDBSCAN + K-Medoids",
+        "new_type": "clinic",
+        "n_sites": 3,
+        "fixed_new_covered_pop": 940.3516537415334,
+        "mobile_service_pop": 6.525688959886999,
+        "elapsed_s": 0.03,
+        "solver_info": {
+          "engine": "SPARSE_DISPERSED",
+          "algo": "K-Medoids",
+          "n_demand_cells": 101,
+          "hdbscan_method": "sklearn.cluster.HDBSCAN",
+          "n_settlements": 2,
+          "noise_cells": 17,
+          "noise_pop": 100.53740393527079,
+          "objective_cells": "rescuable (gain_mask)",
+          "solver": "K-Medoids PAM (NumPy)",
+          "n_points": 84,
+          "n_candidates": 84,
+          "weighted_cost_km": 180.1997418069887
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "regime": "HIGH_DENSITY",
+      "n_kelurahan": 221,
+      "population": 8614427.06,
+      "effective_pop_density_mean": 18129.161900452487,
+      "sdi_mean": 0.003931739725917676,
+      "road_density_mean": 16.44730525336155,
+      "travel_time_min_mean": 1.8466314417224943,
+      "e2sfca_score_pw": 0.9688240936846153,
+      "e2sfca_score_sparse_pw": 0.9910127272457327,
+      "coverage_rate_pw": 0.9265671449367969,
+      "noise_pop_share_mean": null,
+      "label_Baik": 129,
+      "label_Menengah": 64,
+      "label_Tinjau": 28,
+      "engine": "K-Means (k=3)",
+      "simulated_units": 0
+    },
+    {
+      "regime": "SPARSE_DISPERSED",
+      "n_kelurahan": 40,
+      "population": 154610.79825498152,
+      "effective_pop_density_mean": 1561.5004807830442,
+      "sdi_mean": 0.780130390203911,
+      "road_density_mean": 12.898951510545512,
+      "travel_time_min_mean": 3.4865295438387336,
+      "e2sfca_score_pw": 2.737044345107319,
+      "e2sfca_score_sparse_pw": 1.5010267836213576,
+      "coverage_rate_pw": 0.9902405492840635,
+      "noise_pop_share_mean": 0.039159448220913794,
+      "label_Baik": 17,
+      "label_Menengah": 13,
+      "label_Tinjau": 10,
+      "engine": "HDBSCAN + LISA",
+      "simulated_units": 39
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "fraction": 0.15,
+    "seed": 42,
+    "simulated_area_ids": [
+      "31.72.01.1002",
+      "31.72.03.1001",
+      "31.72.03.1003",
+      "31.72.04.1001",
+      "31.72.04.1003",
+      "31.72.04.1004",
+      "31.72.04.1005",
+      "31.72.04.1006",
+      "31.72.04.1007",
+      "31.73.01.1001",
+      "31.73.01.1002",
+      "31.73.01.1006",
+      "31.73.06.1001",
+      "31.73.06.1002",
+      "31.73.06.1003",
+      "31.73.06.1004",
+      "31.73.06.1005",
+      "31.74.09.1001",
+      "31.74.09.1002",
+      "31.74.09.1003",
+      "31.74.09.1004",
+      "31.74.09.1006",
+      "31.75.05.1002",
+      "31.75.05.1003",
+      "31.75.05.1004",
+      "31.75.05.1005",
+      "31.75.06.1004",
+      "31.75.06.1005",
+      "31.75.06.1006",
+      "31.75.09.1001",
+      "31.75.09.1002",
+      "31.75.09.1003",
+      "31.75.10.1001",
+      "31.75.10.1002",
+      "31.75.10.1003",
+      "31.75.10.1004",
+      "31.75.10.1005",
+      "31.75.10.1006",
+      "31.75.10.1008"
+    ],
+    "method": "most peripheral kelurahan (distance of pop-weighted centre from DKI centre); keep settlement blobs r=0.25 km around 1 seed / 90 px, rescale to ≈18 pop/px, plus 4% isolated households (1–6 pop); facilities inside kept with probability {'hospital': 0.5, 'clinic': 0.25, 'school': 0.25}"
+  }
+}
