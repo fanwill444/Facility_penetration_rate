@@ -1,0 +1,7 @@
+streamlit
+streamlit-folium
+folium
+numpy
+pandas
+scipy
+pyarrow
