@@ -172,7 +172,7 @@ def main():
 
     print("-" * 55)
     print(f"Process pixels: {len(feat)} | ΣP_i: {feat['P_i'].sum():,.0f}")
-    print(f"零人口区域数: {(feat['P_i'] <= 0).sum()} | 平均密度中位数: {feat['pop_density_per_km2'].median():,.1f} 人/km²")
+    print(f"zero populations area: {(feat['P_i'] <= 0).sum()} | median : {feat['pop_density_per_km2'].median():,.1f} 人/km²")
     print("-" * 55)
 
     export_cols = [
