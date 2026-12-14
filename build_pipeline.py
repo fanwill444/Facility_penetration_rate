@@ -352,42 +352,11 @@ def read_worldpop_window(path: Path, bounds, pad_deg=0.002):
 
 
 def rasterize_ids(geoms, shape, transform):
-    try:
-        from rasterio import features
-        from rasterio.transform import Affine
-        shapes = [(g, i + 1) for i, g in enumerate(geoms) if g]
-        return features.rasterize(shapes, out_shape=shape, transform=Affine(*transform),
-                                  fill=0, all_touched=False, dtype="int32")
-    except ImportError:
-        pass
-    from matplotlib.path import Path as MPath
-    a, _, c0, _, e, f0 = transform
-    ids = np.zeros(shape, dtype="int32")
-    for i, g in enumerate(geoms):
-        if not g:
-            continue
-        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-        for rings in polys:
-            ring = np.asarray(rings[0], dtype=float)
-            x0, x1 = ring[:, 0].min(), ring[:, 0].max()
-            y0, y1 = ring[:, 1].min(), ring[:, 1].max()
-            c_lo = max(int(np.floor((x0 - c0) / a)), 0)
-            c_hi = min(int(np.ceil((x1 - c0) / a)), shape[1] - 1)
-            r_lo = max(int(np.floor((y1 - f0) / e)), 0)
-            r_hi = min(int(np.ceil((y0 - f0) / e)), shape[0] - 1)
-            if c_hi < c_lo or r_hi < r_lo:
-                continue
-            cc, rr = np.meshgrid(np.arange(c_lo, c_hi + 1), np.arange(r_lo, r_hi + 1))
-            px = c0 + (cc.ravel() + 0.5) * a
-            py = f0 + (rr.ravel() + 0.5) * e
-            pts = np.c_[px, py]
-            inside = MPath(ring).contains_points(pts)
-            for h in rings[1:]:
-                inside &= ~MPath(np.asarray(h, dtype=float)).contains_points(pts)
-            rsel, csel = rr.ravel()[inside], cc.ravel()[inside]
-            free = ids[rsel, csel] == 0
-            ids[rsel[free], csel[free]] = i + 1
-    return ids
+    from rasterio import features
+    from rasterio.transform import Affine
+    shapes = [(g, i + 1) for i, g in enumerate(geoms) if g]
+    return features.rasterize(shapes, out_shape=shape, transform=Affine(*transform),
+                              fill=0, all_touched=False, dtype="int32")
 
 
 def local_xy(lon, lat, proj):
