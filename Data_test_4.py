@@ -54,14 +54,14 @@ def city_polygons():
     ok = kel["KDEPUM"].notna() & (kel["KDEPUM"].astype(str).str.strip() != "") & kel["kota"].notna() \
         & kel.geometry.notna() & ~kel.geometry.is_empty
     if (~ok).any():
-        print(f"  ⚠ Skip {int((~ok).sum())} poligon tanpa KDEPUM / di luar 5 kota")
+        print(f"  Skip {int((~ok).sum())} poligon tanpa KDEPUM / di luar 5 kota")
     kel = kel[ok]
     kel["geometry"] = kel.geometry.buffer(0)          # fix self-intersection
     out = {}
     for kota in KOTA_LIST:
         kk = kel[kel["kota"] == kota]
         if kk.empty:
-            print(f"  ⚠ {kota} tidak ada di data batas wilayah")
+            print(f"  {kota} tidak ada di data batas wilayah")
             continue
         union = kk.geometry.union_all() if hasattr(kk.geometry, "union_all") else kk.unary_union
         poly = (gpd.GeoSeries([union], crs=GEO_CRS).to_crs(METRIC_CRS)
@@ -99,11 +99,11 @@ def download_city(ox, kota: str, poly, path: Path):
             tmp = path.with_suffix(".graphml.part")       # tulis ke file sementara dulu, biar kalau terputus nggak ninggalin file setengah jadi
             ox.save_graphml(G, tmp)
             tmp.replace(path)
-            print(f"    ✔ Node {G.number_of_nodes():,} · edge {G.number_of_edges():,} → {path.name}")
+            print(f"    Node {G.number_of_nodes():,} · edge {G.number_of_edges():,} → {path.name}")
             return True
         except Exception as e:
             last = e
-            print(f"    ⚠ Gagal: {e}")
+            print(f"    Gagal: {e}")
             time.sleep(20 * attempt)
     print(f"    ✖ Download road network {kota} gagal: {last}")
     return False
@@ -130,7 +130,7 @@ def main():
             continue
         poly, n_kel = polys[kota]
         path = target_path(kota, poly)
-        print(f"\n  ▶ {kota}: {n_kel} Kelurahan")
+        print(f"\n  {kota}: {n_kel} Kelurahan")
         stale = [p for p in NET_DIR.glob(f"{OUT_PREFIX}_{slug(kota)}_{NETWORK_TYPE}_*.graphml") if p != path]
         if stale:
             print(f"    ℹ Ada file fingerprint lama (batas atau jarak buffer berubah): {[p.name for p in stale]}; "
