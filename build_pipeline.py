@@ -1309,14 +1309,20 @@ def lisa_all_areas(kel, proj):
 def priority_anomalies(df):
     from sklearn.ensemble import IsolationForest
     from sklearn.preprocessing import StandardScaler
+    # Dua fitur dipakai untuk mencari area dengan kepadatan blind spot dan jarak jaringan yang tidak lazim.
     feats = np.c_[np.log1p(df["blind_density_per_km2"].astype(float)), df["nearest_network_dist_km"].astype(float)]
+    # Standardisasi menyetarakan skala fitur sebelum model mendeteksi anomali.
     Z = StandardScaler().fit_transform(feats)
     iso = IsolationForest(n_estimators=300, contamination=IF_CONTAMINATION, random_state=RANDOM_STATE).fit(Z)
+    # Skor dibalik agar nilai yang lebih tinggi menunjukkan observasi yang lebih anomali.
     score = -iso.score_samples(Z)
     is_anom = iso.predict(Z) == -1
+    # Sisi positif indeks gap menjadi syarat kandidat untuk prioritas intervensi.
     gap = Z.sum(axis=1)
+    # Dahulukan anomali di sisi gap positif, lalu urutkan berdasarkan skor anomali tertinggi.
     order = np.lexsort((-score, ~(is_anom & (gap > 0))))
     blind = df["blind_pop"].to_numpy(float) > 0
+    # Hanya area dengan blind spot yang masuk daftar, dibatasi sesuai jumlah prioritas.
     cand = [i for i in order if gap[i] > 0 and blind[i]][:N_PRIORITY]
     prio = np.full(len(df), np.nan)
     for r, i in enumerate(cand, 1):
@@ -1491,6 +1497,7 @@ def main(argv=None, raster_reader=None):
     ap.add_argument("--out", default=None, help="Folder output (default <BASE>/Output; saat simulasi <BASE>/Output/simulasi_sparse)")
     args = ap.parse_args(argv)
     t_start = time.time()
+    # Siapkan lokasi input/output dan validasi parameter simulasi sebelum membaca data.
     base = Path(args.base)
     sim = args.simulate_sparse is not None
     if sim and not (0 < args.simulate_sparse < 1):
@@ -1501,12 +1508,15 @@ def main(argv=None, raster_reader=None):
     if raster_reader is None and not worldpop.exists():
         sys.exit(f"Raster WorldPop tidak ditemukan: {worldpop} (bisa diatur pakai --worldpop)")
 
+    # Muat data wilayah, raster populasi, lalu bentuk grid analisis.
     kel, kel_geom, fac = load_inputs(base)
     grid, proj, raster = build_pop_grid(kel, kel_geom, worldpop, raster_reader)
     sim_ids = []
+    # Jika diminta, buat skenario permukiman sparse dan sesuaikan fasilitasnya.
     if sim:
         grid, sim_ids = simulate_sparse(grid, kel, proj, args.simulate_sparse, args.sim_seed)
         fac, kel = thin_facilities(fac, kel, sim_ids, args.sim_seed)
+    # Hitung fitur jaringan jalan, tentukan rezim wilayah, dan ukur aksesibilitas serta cakupan.
     kel, grid, road_info = road_features(base, kel, grid, fac, proj, raster)
     kel, grid, regime_meta = apply_router(kel, grid, raster, sim_ids)
     kel, grid, e2_meta, fac_R = compute_e2sfca(kel, grid, fac, proj)
@@ -1516,6 +1526,7 @@ def main(argv=None, raster_reader=None):
         kel[f"{c}_per_10k"] = kel[f"n_{c}"] / kel["population"] * 1e4
     kel["facilities_per_10k"] = kel["n_facilities"] / kel["population"] * 1e4
 
+    # Jalankan mesin analisis untuk wilayah padat, wilayah sparse, dan pola spasial keseluruhan.
     kel, hd_meta = high_density_engine(kel, args.k)
     kel, grid, sp_meta = sparse_engine(kel, grid, proj)
     kel, lisa_all_meta = lisa_all_areas(kel, proj)
@@ -1531,6 +1542,7 @@ def main(argv=None, raster_reader=None):
     kel["access_score"] = kel["access_score_hd"].fillna(kel["access_score_sparse"]).fillna(0.0)
     kel["lisa_quadrant_display"] = np.where(sp, kel["lisa_quadrant"], kel["lisa_all_quadrant"])
 
+    # Tambahkan skor anomali dan pilih area dengan blind spot sebagai kandidat intervensi.
     banner("[8b] Isolation Forest — Prioritas Intervensi (Top 5 seluruh DKI)")
     if_score, if_anom, gap, prio, if_meta = priority_anomalies(kel)
     kel["if_score"], kel["if_anomaly"], kel["gap_index"], kel["if_priority"] = if_score, if_anom, gap, prio
@@ -1546,9 +1558,11 @@ def main(argv=None, raster_reader=None):
         print(f"  #{t['rank']} {t['kelurahan']:<24} blind spot {t['blind_pop']:>8,.0f} jiwa · coverage "
               f"{t['coverage_rate']:.0%} · jarak network {t['nearest_network_dist_km']:.2f} km [{t['regime']}]")
 
+    # Validasi hasil terhadap benchmark eksternal SNI tanpa memasukkannya ke proses pelatihan.
     kel, sni_meta = evaluate_sni_benchmark(kel)
 
     # ---------- Eksperimen pembanding (HIGH_DENSITY vs SPARSE_DISPERSED) ----------
+    # Ringkas metrik tiap rezim untuk membandingkan hasil model.
     comp_rows = []
     for reg, sub in kel.groupby("regime"):
         comp_rows.append({
@@ -1569,6 +1583,7 @@ def main(argv=None, raster_reader=None):
             "simulated_units": int(sub["simulated_sparse"].sum())})
     comp = pd.DataFrame(comp_rows)
 
+    # Simpan tabel spasial, fitur, perbandingan, grid populasi, dan ringkasan metrik.
     banner(f"[10] Tulis hasil → {out_dir}")
     kel_out = kel.drop(columns=[c for c in ("LUASWH_x",) if c in kel.columns])
     geoms_out = kel_geom
