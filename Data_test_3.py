@@ -72,7 +72,7 @@ def is_excluded_facility(row: pd.Series) -> bool:
         str(row.get(c, "") or "") for c in ("name", "NAMOBJ", "nama", "alt_name")
     ).lower()
         if any(re.search(rf"\b{re.escape(kw.strip())}\b", name_val) for kw in EXCLUDE_NAME_KEYWORDS):
-        return True
+            return True
 
     note_val = " ".join(
         str(row.get(c, "") or "") for c in ("note", "description", "status")
