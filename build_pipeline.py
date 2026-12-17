@@ -225,7 +225,7 @@ def to_jsonable(o):
 # Read Dataset
 def load_inputs(base: Path):
     banner("[1] Read Dataset (Data_test.py / Data_Test_2.py / Data_test_3.py)")
-    bpath = base / "Data" / "jakarta_barat_2026.geojson"
+    bpath = base / "Data" / "dki_jakarta_2026.geojson"
     ppath = base / "Output" / "02_population.gpkg"
     pcsv = base / "Output" / "02_population.csv"
     fpath = base / "Output" / "dki_facilities_clean.gpkg"

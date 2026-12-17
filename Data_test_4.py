@@ -9,7 +9,7 @@ from pathlib import Path
 import geopandas as gpd
 
 BASE_DIR = Path(__file__).resolve().parent
-BOUNDARY_PATH = BASE_DIR / "Data" / "jakarta_barat_2026.geojson"
+BOUNDARY_PATH = BASE_DIR / "Data" / "dki_jakarta_2026.geojson"
 NET_DIR = BASE_DIR / "Output" / "network"          # semua output disimpan di sini
 OSMNX_CACHE = NET_DIR / "osmnx_cache"
 
