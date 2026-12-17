@@ -11,7 +11,7 @@ import folium
 
 # Path
 BASE_DIR = Path(__file__).resolve().parent
-BOUNDARY_PATH = BASE_DIR / "Data" / "jakarta_barat_2026.geojson"
+BOUNDARY_PATH = BASE_DIR / "Data" / "dki_jakarta_2026.geojson"
 WORLDPOP_PATH = BASE_DIR / "Data" / "worldpop.tif"
 OUT_DIR = BASE_DIR / "Output"
 
@@ -24,7 +24,7 @@ GEO_CRS = "EPSG:4326"
 METRIC_CRS = "EPSG:32748"
 
 
-#                      jakarta_barat_2026.geojson/kel, worldpop.tif -> (Type hint) table 2d
+#                      dki_jakarta_2026.geojson/kel, worldpop.tif -> (Type hint) table 2d
 def extract_population(kel: gpd.GeoDataFrame, tif_path: Path) -> pd.DataFrame:
     rows = []
     # baca tif file dengan GDAL c++ pointer
@@ -59,6 +59,14 @@ def extract_population(kel: gpd.GeoDataFrame, tif_path: Path) -> pd.DataFrame:
             if nod is not None:
                 valid &= (data != nod)
 
+            #luas asli 1 pixel (km2), dihitung dari resolusi raster
+            rx, ry = src.res
+            if src.crs.is_geographic:
+                lat = geome.centroid.y
+                px_km2 = (rx * 111320 * np.cos(np.radians(lat))) * (ry * 110574) / 1e6
+            else:
+                px_km2 = rx * ry / 1e6
+
             pop = float(data[valid].sum())
             n_px = int(valid.sum())
             # n_px karena true = 1 maka n_px = 1 bisa = 100*100 yaitu 0.01 km^2
@@ -81,6 +89,7 @@ def extract_population(kel: gpd.GeoDataFrame, tif_path: Path) -> pd.DataFrame:
                 "area_id": str(areaid),
                 "P_i": round(pop, 2),
                 "n_valid_px": n_px,
+                "px_km2" : px_km2,
                 "pw_lon": pw_lon,
                 "pw_lat": pw_lat,
             })
@@ -152,7 +161,10 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     kel = gpd.read_file(BOUNDARY_PATH).to_crs(GEO_CRS)
+    kel = kel[kel["KDEPUM"].notna() & (kel["KDEPUM"].astype(str).str.strip() != "")].copy()
     kel["area_id"] = kel["KDEPUM"].astype(str).str.strip()
+    if kel["area_id"].duplicated().any():
+        kel = kel.dissolve(by="area_id", aggfunc="first").reset_index()
     if "area_km2" not in kel.columns:
         kel["area_km2"] = (kel.to_crs(METRIC_CRS).geometry.area / 1e6).round(4)
 
@@ -163,7 +175,7 @@ def main():
     feat = kel.merge(df_pop, on="area_id", how="left")
 
     feat["pop_density_per_km2"] = (feat["P_i"] / feat["area_km2"]).round(2)
-    feat["effective_area_km2"] = (feat["n_valid_px"] * 0.01).round(4)  # 100m×100m pixel = 0.01 km2
+    feat["effective_area_km2"] = (feat["n_valid_px"] * feat["px_km2"]).round(4)
     feat["effective_pop_density"] = np.where(
         feat["effective_area_km2"] > 0,
         (feat["P_i"] / feat["effective_area_km2"]).round(2),

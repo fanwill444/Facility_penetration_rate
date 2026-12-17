@@ -15,7 +15,7 @@ import pandas as pd
 DATA_DIR = Path(__file__).resolve().parent / "Data"
 OUT_DIR = Path(__file__).resolve().parent / "Output"
 
-BOUNDARY_PATH = DATA_DIR / "jakarta_barat_2026.geojson"   # ganti di sini kalau nama file-nya beda
+BOUNDARY_PATH = DATA_DIR / "dki_jakarta_2026.geojson"   # ganti di sini kalau nama file-nya beda
 FACILITIES_PATH = DATA_DIR / "facilities.geojson"
 
 OUT_GPKG = OUT_DIR / "dki_facilities_clean.gpkg"
@@ -71,8 +71,8 @@ def is_excluded_facility(row: pd.Series) -> bool:
     name_val = " ".join(
         str(row.get(c, "") or "") for c in ("name", "NAMOBJ", "nama", "alt_name")
     ).lower()
-    if any(kw in name_val for kw in EXCLUDE_NAME_KEYWORDS):
-        return True
+        if any(re.search(rf"\b{re.escape(kw.strip())}\b", name_val) for kw in EXCLUDE_NAME_KEYWORDS):
+            return True
 
     note_val = " ".join(
         str(row.get(c, "") or "") for c in ("note", "description", "status")
@@ -292,7 +292,8 @@ def main():
     # 4) Dedup berdasarkan kode unik (support OSM @id / NPSN Kemendikbud / kode Kemenkes)
     uid_col = first_present(fac.columns, ["npsn", "NPSN", "kode", "KODE", "@id", "id", "ID"])
     if uid_col:
-        fac = fac.drop_duplicates(subset=[uid_col], keep="first")
+        dup = fac[uid_col].notna() & fac.duplicated(subset=[uid_col], keep="first")
+        fac = fac[~dup]
 
     # 5) Clip ke batas 5 kota DKI & spatial join ke Kelurahan (buang titik nyasar dari Bekasi / Depok / Tangsel)
     union = kel.geometry.union_all() if hasattr(kel.geometry, "union_all") else kel.unary_union

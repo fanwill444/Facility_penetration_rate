@@ -59,7 +59,7 @@ gdf["geometry"] = gdf["geometry"].simplify(
 )
 
 # export
-out_path = BASE_DIR / "Data" / "jakarta_barat_2026.geojson"
+out_path = BASE_DIR / "Data" / "dki_jakarta_2026.geojson"
 gdf.to_file(out_path, driver="GeoJSON", COORDINATE_PRECISION=6)
 print(
     f"End {len(gdf)} Kelurahan, WADMKK :{gdf['WADMKK'].unique()}"
